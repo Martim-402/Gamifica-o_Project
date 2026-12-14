@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { perfis, perguntas } from '../data/hexad'
+import { perfis, perguntas } from '../data/perguntasHexad'
 
 // Store separada da do jogo: o perfil descreve o jogador e não a personagem,
 // por isso não é apagado quando se começa uma partida nova.

@@ -108,4 +108,28 @@ export const perguntas = [
       { perfil: 'skiller', texto: 'A dedicar-me a um hobby que quero dominar.' },
     ],
   },
+  {
+    id: 'evento-campus',
+    texto: 'A universidade vai organizar um grande evento no campus. Como gostavas de participar?',
+    opcoes: [
+      { perfil: 'achiever', texto: 'Assumir uma tarefa exigente e levá-la até ao fim.' },
+      { perfil: 'freeSpirit', texto: 'Criar uma atividade original, pensada por mim.' },
+      { perfil: 'socializer', texto: 'Ir com amigos e conhecer pessoas novas.' },
+      { perfil: 'philanthropist', texto: 'Ser voluntário no apoio aos participantes.' },
+      { perfil: 'player', texto: 'Participar nos concursos para ganhar prémios.' },
+      { perfil: 'skiller', texto: 'Inscrever-me nos workshops para aprender algo novo.' },
+    ],
+  },
+  {
+    id: 'fim-semestre',
+    texto: 'Chegaste ao fim do semestre. O que te deixaria mais satisfeito?',
+    opcoes: [
+      { perfil: 'achiever', texto: 'Ter cumprido todos os objetivos que defini.' },
+      { perfil: 'freeSpirit', texto: 'Ter seguido o meu próprio caminho.' },
+      { perfil: 'socializer', texto: 'Ter feito bons amigos.' },
+      { perfil: 'philanthropist', texto: 'Ter feito a diferença na vida de um colega.' },
+      { perfil: 'player', texto: 'Ter ganho uma bolsa ou um prémio pelo meu esforço.' },
+      { perfil: 'skiller', texto: 'Ter melhorado muito as minhas competências.' },
+    ],
+  },
 ]
