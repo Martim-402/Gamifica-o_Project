@@ -1,18 +1,8 @@
-<script setup>
-defineProps({
-  personagem: { type: Object, default: null },
-  texto: { type: String, required: true },
-  opcoes: { type: Array, default: () => [] },
-})
-
-const emit = defineEmits(['escolher'])
-</script>
-
 <template>
   <section class="dialogo" aria-label="Diálogo narrativo">
     <div class="cabecalho">
-      <span class="retrato" aria-hidden="true">{{ personagem?.nome?.charAt(0) || '✦' }}</span>
-      <strong>{{ personagem?.nome || 'Narrador' }}</strong>
+      <span class="retrato" aria-hidden="true">{{ personagem ? personagem.nome.charAt(0) : '✦' }}</span>
+      <strong>{{ personagem ? personagem.nome : 'Narrador' }}</strong>
     </div>
     <p class="fala">{{ texto }}</p>
 
@@ -21,7 +11,7 @@ const emit = defineEmits(['escolher'])
         v-for="opcao in opcoes"
         :key="opcao.id"
         type="button"
-        @click="emit('escolher', opcao)"
+        @click="escolher(opcao)"
       >
         {{ opcao.texto }}
       </button>
@@ -29,6 +19,24 @@ const emit = defineEmits(['escolher'])
     <p v-else class="fim">Continuação do capítulo em desenvolvimento.</p>
   </section>
 </template>
+
+<script>
+export default {
+  name: 'CaixaDialogo',
+  props: {
+    personagem: { type: Object, default: null },
+    texto: { type: String, required: true },
+    opcoes: { type: Array, default: () => [] },
+  },
+  emits: ['escolher'],
+  methods: {
+    // Avisa o componente pai de qual foi a opção escolhida.
+    escolher(opcao) {
+      this.$emit('escolher', opcao)
+    },
+  },
+}
+</script>
 
 <style scoped>
 .dialogo { background: #fffdf8; border: 3px solid #243b4a; border-radius: 12px; box-shadow: 6px 6px 0 #243b4a; padding: 22px; }

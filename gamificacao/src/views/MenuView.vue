@@ -1,9 +1,3 @@
-<script setup>
-import { useHexadStore } from '../stores/hexad'
-
-const hexad = useHexadStore()
-</script>
-
 <template>
   <main class="menu">
     <h1>O nosso jogo</h1>
@@ -13,6 +7,19 @@ const hexad = useHexadStore()
     </RouterLink>
   </main>
 </template>
+
+<script>
+import { useHexadStore } from '@/stores/hexad'
+
+export default {
+  name: 'MenuView',
+  data() {
+    return {
+      hexad: useHexadStore(),
+    }
+  },
+}
+</script>
 
 <style scoped>
 .menu { max-width: 640px; margin: 0 auto; padding: 48px 20px; display: grid; gap: 14px; color: #243b4a; font-family: system-ui, sans-serif; text-align: center; }

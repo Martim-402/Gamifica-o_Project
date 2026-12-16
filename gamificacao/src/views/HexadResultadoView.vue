@@ -1,25 +1,11 @@
-<script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useHexadStore } from '../stores/hexad'
-
-const router = useRouter()
-const hexad = useHexadStore()
-const mostrarDados = ref(false)
-
-async function repetir() {
-  // Mudamos de página primeiro, para o resultado não ficar vazio no ecrã.
-  await router.push({ name: 'hexad' })
-  hexad.reiniciar()
-}
-</script>
-
 <template>
   <main class="pagina">
     <section class="cartao">
-      <p>O teu perfil dominante é</p>
-      <h1>{{ hexad.perfilDominante?.nome }}</h1>
-      <p>{{ hexad.perfilDominante?.descricao }}</p>
+      <template v-if="hexad.perfilDominante">
+        <p>O teu perfil dominante é</p>
+        <h1>{{ hexad.perfilDominante.nome }}</h1>
+        <p>{{ hexad.perfilDominante.descricao }}</p>
+      </template>
       <p v-if="hexad.perfilSecundario">
         Também tens traços de <strong>{{ hexad.perfilSecundario.nome }}</strong>.
       </p>
@@ -55,6 +41,27 @@ async function repetir() {
     </nav>
   </main>
 </template>
+
+<script>
+import { useHexadStore } from '@/stores/hexad'
+
+export default {
+  name: 'HexadResultadoView',
+  data() {
+    return {
+      hexad: useHexadStore(),
+      mostrarDados: false,
+    }
+  },
+  methods: {
+    async repetir() {
+      // Mudamos de página primeiro, para o resultado não ficar vazio no ecrã.
+      await this.$router.push({ name: 'hexad' })
+      this.hexad.reiniciar()
+    },
+  },
+}
+</script>
 
 <style scoped>
 .pagina { max-width: 520px; font-size: .9rem; margin: 0 auto; padding: 32px 20px; color: #243b4a; font-family: system-ui, sans-serif; }

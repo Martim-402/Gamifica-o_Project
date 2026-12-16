@@ -14,7 +14,10 @@ const router = createRouter({
       name: 'hexad-resultado',
       component: HexadResultadoView,
       // Sem o questionário terminado não há resultado para mostrar.
-      beforeEnter: () => (useHexadStore().concluido ? true : { name: 'hexad' }),
+      beforeEnter: (to, from, next) => {
+        if (useHexadStore().concluido) next()
+        else next({ name: 'hexad' })
+      },
     },
   ],
 })

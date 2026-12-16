@@ -1,21 +1,3 @@
-<script setup>
-import { computed } from 'vue'
-import { useRouter } from 'vue-router'
-import { perguntas } from '../data/perguntasHexad'
-import { useHexadStore } from '../stores/hexad'
-
-const router = useRouter()
-const hexad = useHexadStore()
-
-const pergunta = computed(() => perguntas[hexad.indice])
-
-function escolher(opcao) {
-  const ultima = hexad.indice === hexad.totalPerguntas - 1
-  hexad.responder(pergunta.value.id, opcao.perfil)
-  if (ultima && hexad.concluido) router.push({ name: 'hexad-resultado' })
-}
-</script>
-
 <template>
   <main class="pagina">
     <p class="progresso">Pergunta {{ hexad.indice + 1 }} de {{ hexad.totalPerguntas }}</p>
@@ -26,7 +8,7 @@ function escolher(opcao) {
       <div class="opcoes">
         <button
           v-for="opcao in pergunta.opcoes"
-          :key="`${pergunta.id}-${opcao.perfil}`"
+          :key="pergunta.id + '-' + opcao.perfil"
           type="button"
           :class="{ escolhida: hexad.respostas[pergunta.id] === opcao.perfil }"
           :aria-pressed="hexad.respostas[pergunta.id] === opcao.perfil"
@@ -43,6 +25,35 @@ function escolher(opcao) {
     </nav>
   </main>
 </template>
+
+<script>
+import { perguntas } from '@/data/perguntasHexad'
+import { useHexadStore } from '@/stores/hexad'
+
+export default {
+  name: 'HexadView',
+  data() {
+    return {
+      hexad: useHexadStore(),
+    }
+  },
+  computed: {
+    // A pergunta mostrada depende do índice guardado na store.
+    pergunta() {
+      return perguntas[this.hexad.indice]
+    },
+  },
+  methods: {
+    escolher(opcao) {
+      const ultima = this.hexad.indice === this.hexad.totalPerguntas - 1
+      this.hexad.responder(this.pergunta.id, opcao.perfil)
+      if (ultima && this.hexad.concluido) {
+        this.$router.push({ name: 'hexad-resultado' })
+      }
+    },
+  },
+}
+</script>
 
 <style scoped>
 .pagina { max-width: 640px; margin: 0 auto; padding: 32px 20px; color: #243b4a; font-family: system-ui, sans-serif; }
