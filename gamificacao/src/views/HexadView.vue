@@ -1,40 +1,58 @@
 <template>
+  <Background cenario="Sala_aula" escurecer>
   <main class="pagina">
-    <p class="progresso">Pergunta {{ hexad.indice + 1 }} de {{ hexad.totalPerguntas }}</p>
-    <progress :value="hexad.indice + 1" :max="hexad.totalPerguntas" aria-label="Progresso do questionário" />
+    <Quadro class="cartao">
+      <p class="progresso">Pergunta {{ hexad.indice + 1 }} de {{ hexad.totalPerguntas }}</p>
+      <progress :value="hexad.indice + 1" :max="hexad.totalPerguntas" aria-label="Progresso do questionário" />
 
-    <section class="cartao">
-      <h1>{{ pergunta.texto }}</h1>
-      <div class="opcoes">
-        <button
-          v-for="opcao in pergunta.opcoes"
-          :key="pergunta.id + '-' + opcao.perfil"
-          type="button"
-          :class="{ escolhida: hexad.respostas[pergunta.id] === opcao.perfil }"
-          :aria-pressed="hexad.respostas[pergunta.id] === opcao.perfil"
-          @click="escolher(opcao)"
+      <!-- Todas as perguntas ficam empilhadas no mesmo sítio e só a atual se vê.
+           Assim o quadro tem sempre o tamanho da pergunta maior e não muda. -->
+      <div class="perguntas">
+        <div
+          v-for="(p, i) in perguntas"
+          :key="p.id"
+          class="pergunta"
+          :class="{ atual: i === hexad.indice }"
         >
-          {{ opcao.texto }}
-        </button>
+          <h1>{{ p.texto }}</h1>
+          <div class="opcoes">
+            <button
+              v-for="opcao in p.opcoes"
+              :key="p.id + '-' + opcao.perfil"
+              type="button"
+              :class="{ escolhida: hexad.respostas[p.id] === opcao.perfil }"
+              :aria-pressed="hexad.respostas[p.id] === opcao.perfil"
+              @click="escolher(opcao)"
+            >
+              {{ opcao.texto }}
+            </button>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <nav class="navegacao">
-      <button v-if="hexad.indice > 0" type="button" @click="hexad.anterior()">← Pergunta anterior</button>
-      <RouterLink :to="{ name: 'menu' }">Voltar ao menu</RouterLink>
-    </nav>
+      <nav class="navegacao">
+        <!-- Na 1.ª pergunta o botão fica invisível mas ocupa o mesmo espaço -->
+        <button :class="{ escondido: hexad.indice === 0 }" type="button" @click="hexad.anterior()">← Pergunta anterior</button>
+        <RouterLink :to="{ name: 'menu' }">Voltar ao menu</RouterLink>
+      </nav>
+    </Quadro>
   </main>
+  </Background>
 </template>
 
 <script>
 import { perguntas } from '@/data/perguntasHexad'
 import { useHexadStore } from '@/stores/hexad'
+import Quadro from '@/components/Quadro.vue'
+import Background from '@/components/Background.vue'
 
 export default {
   name: 'HexadView',
+  components: { Quadro, Background },
   data() {
     return {
       hexad: useHexadStore(),
+      perguntas,
     }
   },
   computed: {
@@ -56,15 +74,100 @@ export default {
 </script>
 
 <style scoped>
-.pagina { max-width: 640px; margin: 0 auto; padding: 32px 20px; color: #243b4a; font-family: system-ui, sans-serif; }
-.progresso { margin: 0 0 6px; font-weight: 600; }
-progress { width: 100%; accent-color: #243b4a; }
-.cartao { margin: 20px 0; padding: 22px; background: #fffdf8; border: 3px solid #243b4a; border-radius: 12px; box-shadow: 6px 6px 0 #243b4a; }
-.cartao h1 { margin: 0 0 20px; font-size: 1.25rem; line-height: 1.5; }
-.opcoes { display: grid; gap: 10px; }
-.opcoes button { padding: 13px 15px; border: 2px solid #243b4a; border-radius: 8px; background: #dcebe7; color: #243b4a; font: inherit; text-align: left; cursor: pointer; }
-.opcoes button:hover, .opcoes button:focus-visible, .opcoes .escolhida { background: #e8b77b; }
-.navegacao { display: flex; gap: 16px; align-items: center; }
-.navegacao button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
-.navegacao a { margin-left: auto; color: inherit; }
+.pagina {
+  max-width: 640px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.progresso {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+progress {
+  width: 100%;
+  margin-bottom: 16px;
+  accent-color: #F09467;
+}
+
+.cartao {
+  color: #F5E6D3;
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+}
+
+.cartao h1 {
+  margin: 0 0 20px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.perguntas {
+  display: grid;
+}
+
+.pergunta {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.pergunta.atual {
+  visibility: visible;
+}
+
+.opcoes {
+  display: grid;
+  gap: 10px;
+}
+
+.opcoes button {
+  padding: 12px 14px;
+  border: 2px solid #F5E6D3;
+  border-radius: 0;
+  background: transparent;
+  color: #F5E6D3;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opcoes button:hover,
+.opcoes button:focus-visible,
+.opcoes .escolhida {
+  background: #F09467;
+  border-color: #F09467;
+  color: #1B0835;
+}
+
+.navegacao {
+  margin-top: 18px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.navegacao button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.navegacao a {
+  margin-left: auto;
+  color: inherit;
+}
+
+.escondido {
+  visibility: hidden;
+}
 </style>
