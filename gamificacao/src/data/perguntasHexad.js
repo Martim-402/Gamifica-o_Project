@@ -133,3 +133,18 @@ export const perguntas = [
     ],
   },
 ]
+
+// Só aparece quando há empate no perfil dominante.
+// Mostram-se apenas as opções dos perfis empatados.
+export const perguntaDesempate = {
+  id: 'desempate',
+  texto: 'Tens uma hora livre antes da última aula do dia. Em que a usas?',
+  opcoes: [
+    { perfil: 'achiever', texto: 'A adiantar o trabalho que tenho de entregar.' },
+    { perfil: 'freeSpirit', texto: 'A passear por uma parte do campus que ainda não conheço.' },
+    { perfil: 'socializer', texto: 'A conversar com os colegas no bar.' },
+    { perfil: 'philanthropist', texto: 'A explicar a matéria a um colega que está com dúvidas.' },
+    { perfil: 'player', texto: 'A completar um desafio da app da universidade que dá pontos.' },
+    { perfil: 'skiller', texto: 'A praticar uma coisa que ainda não domino.' },
+  ],
+}

@@ -20,6 +20,9 @@ async function repetir() {
       <p>O teu perfil dominante é</p>
       <h1>{{ hexad.perfilDominante?.nome }}</h1>
       <p>{{ hexad.perfilDominante?.descricao }}</p>
+      <p v-if="hexad.desempate" class="nota">
+        Empataste com {{ hexad.perfisEmpatados.length }} perfis e a pergunta de desempate decidiu este.
+      </p>
       <p v-if="hexad.perfilSecundario">
         Também tens traços de <strong>{{ hexad.perfilSecundario.nome }}</strong>.
       </p>
@@ -61,6 +64,7 @@ async function repetir() {
 .cartao { padding: 18px; background: #fffdf8; border: 3px solid #243b4a; border-radius: 24px; box-shadow: 6px 6px 0 #243b4a; line-height: 1.6; }
 .cartao p { margin: 0 0 8px; }
 .cartao h1 { margin: 0 0 8px; font-size: 1.5rem; }
+.nota { font-style: italic; color: #526977; }
 .ver-dados { display: block; margin: 12px 0 0 auto; }
 .dados { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
 .dados.aberto { grid-template-rows: 1fr; visibility: visible; }
