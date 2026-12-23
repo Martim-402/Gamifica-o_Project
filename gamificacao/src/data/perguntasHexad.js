@@ -29,9 +29,9 @@ export const perfis = [
     descricao: 'Motivam-te as recompensas. Gostas de saber o que ganhas com cada esforço.',
   },
   {
-    id: 'skiller',
-    nome: 'Skiller',
-    descricao: 'Motiva-te aprender e dominar novas competências. Gostas de ficar cada vez melhor naquilo que fazes.',
+    id: 'disruptor',
+    nome: 'Disruptor',
+    descricao: 'Motiva-te mudar as coisas. Gostas de questionar as regras, testar limites e encontrar formas diferentes de fazer.',
   },
 ]
 
@@ -45,7 +45,7 @@ export const perguntas = [
       { perfil: 'socializer', texto: 'Juntar-me a um grupo da turma para lanchar.' },
       { perfil: 'philanthropist', texto: 'Ajudar um colega perdido a encontrar as salas.' },
       { perfil: 'player', texto: 'Entrar num desafio do núcleo de estudantes que dá prémios.' },
-      { perfil: 'skiller', texto: 'Experimentar uma ferramenta nova que vamos usar nas aulas.' },
+      { perfil: 'disruptor', texto: 'Ver até onde dá para contornar as regras da praxe e das aulas.' },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const perguntas = [
       { perfil: 'socializer', texto: 'Manter o grupo unido e a comunicar.' },
       { perfil: 'philanthropist', texto: 'Ajudar quem está com mais dificuldades na sua parte.' },
       { perfil: 'player', texto: 'Ficar com a parte que conta mais para a nota.' },
-      { perfil: 'skiller', texto: 'Ficar com a parte técnica mais difícil, para aprender.' },
+      { perfil: 'disruptor', texto: 'Propor uma abordagem completamente diferente da que o professor sugeriu.' },
     ],
   },
   {
@@ -69,7 +69,7 @@ export const perguntas = [
       { perfil: 'socializer', texto: 'Jogar ou conversar com outras pessoas.' },
       { perfil: 'philanthropist', texto: 'Poder ajudar outros jogadores.' },
       { perfil: 'player', texto: 'Ganhar pontos, recompensas e prémios.' },
-      { perfil: 'skiller', texto: 'Ficar cada vez melhor a jogar.' },
+      { perfil: 'disruptor', texto: 'Encontrar falhas e truques que o jogo não previa.' },
     ],
   },
   {
@@ -81,7 +81,7 @@ export const perguntas = [
       { perfil: 'socializer', texto: 'Falo com os colegas para saber como lhes correu.' },
       { perfil: 'philanthropist', texto: 'Ofereço-me para estudar com quem também teve dificuldades.' },
       { perfil: 'player', texto: 'Vejo se há trabalhos extra que contem para a nota.' },
-      { perfil: 'skiller', texto: 'Treino os exercícios que falhei até os dominar.' },
+      { perfil: 'disruptor', texto: 'Questiono os critérios de avaliação e se o teste foi justo.' },
     ],
   },
   {
@@ -93,7 +93,7 @@ export const perguntas = [
       { perfil: 'socializer', texto: 'Conhecer pessoas e trabalhar em equipa.' },
       { perfil: 'philanthropist', texto: 'Sentir que o que aprendo pode ajudar os outros.' },
       { perfil: 'player', texto: 'Saber exatamente o que tenho de fazer para ter boa nota.' },
-      { perfil: 'skiller', texto: 'Aprender competências que vou usar no futuro.' },
+      { perfil: 'disruptor', texto: 'Poder questionar a forma como as coisas são ensinadas.' },
     ],
   },
   {
@@ -105,7 +105,7 @@ export const perguntas = [
       { perfil: 'socializer', texto: 'A jantar com amigos.' },
       { perfil: 'philanthropist', texto: 'A fazer voluntariado ou a ajudar a família.' },
       { perfil: 'player', texto: 'A participar num torneio ou competição.' },
-      { perfil: 'skiller', texto: 'A dedicar-me a um hobby que quero dominar.' },
+      { perfil: 'disruptor', texto: 'A desmontar uma coisa para perceber como funciona e mudá-la.' },
     ],
   },
   {
@@ -117,7 +117,7 @@ export const perguntas = [
       { perfil: 'socializer', texto: 'Ir com amigos e conhecer pessoas novas.' },
       { perfil: 'philanthropist', texto: 'Ser voluntário no apoio aos participantes.' },
       { perfil: 'player', texto: 'Participar nos concursos para ganhar prémios.' },
-      { perfil: 'skiller', texto: 'Inscrever-me nos workshops para aprender algo novo.' },
+      { perfil: 'disruptor', texto: 'Mudar a forma como o evento está organizado, se achar que está mal.' },
     ],
   },
   {
@@ -129,7 +129,7 @@ export const perguntas = [
       { perfil: 'socializer', texto: 'Ter feito bons amigos.' },
       { perfil: 'philanthropist', texto: 'Ter feito a diferença na vida de um colega.' },
       { perfil: 'player', texto: 'Ter ganho uma bolsa ou um prémio pelo meu esforço.' },
-      { perfil: 'skiller', texto: 'Ter melhorado muito as minhas competências.' },
+      { perfil: 'disruptor', texto: 'Ter mudado alguma coisa que estava mal no curso.' },
     ],
   },
 ]
@@ -145,6 +145,6 @@ export const perguntaDesempate = {
     { perfil: 'socializer', texto: 'A conversar com os colegas no bar.' },
     { perfil: 'philanthropist', texto: 'A explicar a matéria a um colega que está com dúvidas.' },
     { perfil: 'player', texto: 'A completar um desafio da app da universidade que dá pontos.' },
-    { perfil: 'skiller', texto: 'A praticar uma coisa que ainda não domino.' },
+    { perfil: 'disruptor', texto: 'A testar os limites da app da universidade para ver o que consigo fazer.' },
   ],
 }

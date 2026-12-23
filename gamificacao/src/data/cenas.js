@@ -5,6 +5,7 @@ export const cenas = {
     id: 'convite',
     capitulo: 1,
     local: 'Sala de aula',
+    cenario:"Sala_aula",
     personagem: 'mariana',
     dialogo: 'Então, vens almoçar connosco? O Tiago também vai! Mas ouvi dizer que ainda tens de tratar da matrícula...',
     opcoes: [
